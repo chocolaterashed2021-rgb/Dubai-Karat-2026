@@ -1,0 +1,9 @@
+# MongoDB Atlas Connection String
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/dubai-karat
+
+# Stripe API Keys
+STRIPE_SECRET_KEY=sk_test_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
+
+# App URL (for Stripe success/cancel redirects)
+APP_URL=https://ais-dev-52pk6kvhmj6veijzb6qcuc-84535056507.europe-west2.run.app

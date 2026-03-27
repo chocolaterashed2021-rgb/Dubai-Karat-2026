@@ -1,0 +1,54 @@
+import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = 3000;
+
+// Middleware
+app.use(express.json());
+
+// API Routes
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", message: "Dubai Karat API is running" });
+});
+
+app.post("/api/zakat/calculate", (req, res) => {
+  const { gold, silver, cash, investments } = req.body;
+
+  const total = (gold || 0) + (silver || 0) + (cash || 0) + (investments || 0);
+  const zakat = total * 0.025;
+
+  res.json({ total, zakat });
+});
+
+// Vite middleware for development
+async function startServer() {
+  if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: "spa",
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.join(process.cwd(), "dist");
+    app.use(express.static(distPath));
+    app.get("*", (req, res) => {
+      res.sendFile(path.join(distPath, "index.html"));
+    });
+  }
+
+  if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
+    });
+  }
+}
+
+startServer();
+
+export default app;
